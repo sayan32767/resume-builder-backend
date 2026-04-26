@@ -1,10 +1,10 @@
-# 📄 Resume Builder — Laravel Backend
+# Resume Builder — Laravel Backend
 
 A full-stack **resume building platform** built with **Laravel 12**, **Livewire 4**, and **Laravel Sanctum**. It exposes a RESTful JSON API consumed by a separate React frontend, while also serving a fully server-rendered **admin panel** powered by Livewire. Users can create, edit, and manage multiple resumes. Admins can monitor platform health, manage users, view analytics, and export data — all from a dedicated dashboard.
 
 ---
 
-## 🧭 Table of Contents
+## Table of Contents
 
 - [Overview](#-overview)
 - [Architecture](#-architecture)
@@ -28,7 +28,7 @@ A full-stack **resume building platform** built with **Laravel 12**, **Livewire 
 
 ---
 
-## 🔍 Overview
+## Overview
 
 Resume Builder is a multi-role SaaS application where:
 
@@ -39,7 +39,20 @@ The backend is the single source of truth — it stores all data, enforces all b
 
 ---
 
-## 🏗 Architecture
+## Screenshots
+
+<p align="center">
+  <img src="./screenshots/dashboard.png" width="100%" />
+  <img src="./screenshots/user_details.png" width="100%" />
+  <img src="./screenshots/audit_log.png" width="100%" />
+  <img src="./screenshots/resume_list.png" width="100%" />
+  <img src="./screenshots/user_list.png" width="100%" />
+  <img src="./screenshots/analytics.png" width="100%" />
+</p>
+
+---
+
+## Architecture
 
 ```
 ┌──────────────────────────────────┐
@@ -78,7 +91,7 @@ The application follows a strict **MVC pattern**:
 
 ---
 
-## 🛠 Technology Stack
+## Technology Stack
 
 | Layer                | Technology                                         |
 | -------------------- | -------------------------------------------------- |
@@ -97,7 +110,7 @@ The application follows a strict **MVC pattern**:
 
 ---
 
-## ✨ Core Features
+## Core Features
 
 ### User-Facing API
 
@@ -289,7 +302,7 @@ All admin panel routes run under `auth` (session) + `admin`.
 
 ---
 
-## 🗄 Data Models
+## Data Models
 
 ```
 users
@@ -355,7 +368,7 @@ audit_logs
 
 ---
 
-## 📡 API Reference
+## API Reference
 
 **Base URL:** `http://localhost:8000/api`
 
@@ -444,7 +457,7 @@ Authorization: Bearer <access_token>
 
 ---
 
-## 🔐 Admin Routes
+## Admin Routes
 
 The admin panel is a **server-rendered web application** (not a JSON API). Access it in a browser.
 
@@ -465,7 +478,7 @@ The admin panel is a **server-rendered web application** (not a JSON API). Acces
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 resume-builder-laravel/
@@ -539,7 +552,7 @@ resume-builder-laravel/
 
 ---
 
-## 🗃 Database
+## Database
 
 The project ships with **21 migrations**, applied in order:
 
@@ -569,7 +582,7 @@ The project ships with **21 migrations**, applied in order:
 
 ---
 
-## ⚙️ Environment Configuration
+## Environment Configuration
 
 Copy `.env.example` to `.env` and configure:
 
@@ -603,7 +616,7 @@ MAIL_FROM_ADDRESS="noreply@resumebuilder.com"
 
 ---
 
-## 🚀 Local Development Setup
+## Local Development Setup
 
 ### Prerequisites
 
@@ -642,7 +655,7 @@ php artisan test
 
 ---
 
-## 🐳 Docker Deployment
+## Docker Deployment
 
 The project ships with a **multi-stage Dockerfile**:
 
@@ -679,7 +692,7 @@ DB_PASSWORD=postgres
 
 ---
 
-## 🔐 Authentication Flow
+## Authentication Flow
 
 ### User Authentication (API)
 
@@ -714,7 +727,7 @@ Client                          Laravel API
 
 ---
 
-## 🌉 Admin Bridge Login
+## Admin Bridge Login
 
 Admins authenticate via the React SPA using the same token-based login, then are redirected to `/auth/bridge?token=<access_token>`. The `BridgeLoginController` validates:
 
@@ -727,6 +740,6 @@ If all checks pass, the user is logged into the **session guard** (Laravel web a
 
 ---
 
-## 📝 License
+## License
 
 This project is open-sourced under the [MIT license](https://opensource.org/licenses/MIT).
